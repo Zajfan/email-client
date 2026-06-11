@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InboxClean — Smart Gmail Organizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app" class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+          <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+        </svg>
+        <span class="logo-text">InboxClean</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#explorer" class="nav-item" data-tab="explorer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>Email Explorer</span>
+        </a>
+        <a href="#rules" class="nav-item" data-tab="rules">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Auto-Rules</span>
+        </a>
+        <a href="#settings" class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Account Settings</span>
+        </a>
+      </nav>
+
+      <!-- Sync Status Widget -->
+      <div class="sync-widget">
+        <div class="sync-info">
+          <span class="sync-title">Email Cache</span>
+          <span id="sync-last-time" class="sync-time">Never synced</span>
+        </div>
+        <button id="sync-btn" class="btn btn-primary btn-full sync-btn">
+          <svg class="icon-spin hide" id="sync-btn-spinner" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
+          <span id="sync-btn-text">Sync Inbox</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="top-header">
+        <h1 id="page-title">Dashboard</h1>
+        <div id="auth-indicator" class="auth-pill status-unauthorized">Checking Auth...</div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-body">
+        
+        <!-- Auth Modal/Overlay (Blocks access if not authenticated) -->
+        <div id="auth-overlay" class="modal-overlay hide">
+          <div class="auth-modal">
+            <h2>Connect Your Gmail Account</h2>
+            <p>InboxClean requires authorization from Google to view, sort, and process your emails.</p>
+            <div id="auth-setup-instructions" class="auth-instructions hide">
+              <div class="info-alert">
+                <strong>No credentials found!</strong> To connect, you need to:
+                <ol>
+                  <li>Create a Google Cloud Project with the <strong>Gmail API</strong> enabled.</li>
+                  <li>Configure the OAuth consent screen (Desktop/Web application).</li>
+                  <li>Create OAuth 2.0 Credentials, download the JSON file, and save it as <code>credentials.json</code> inside the application directory.</li>
+                  <li>Restart the application server.</li>
+                </ol>
+              </div>
+            </div>
+            <a id="auth-link" href="#" class="btn btn-primary btn-large hide">Authorize InboxClean</a>
+            <div id="auth-loading" class="auth-loader">Checking Google connection...</div>
+          </div>
+        </div>
+
+        <!-- Progress Overlay (for long running sync operations) -->
+        <div id="sync-overlay" class="modal-overlay hide">
+          <div class="sync-progress-card">
+            <h2>Synchronizing Gmail Cache</h2>
+            <p id="sync-progress-msg">Preparing data list...</p>
+            <div class="progress-bar-container">
+              <div id="sync-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-stats">
+              <span id="sync-progress-count">0 / 0</span>
+              <span id="sync-progress-percent">0%</span>
+            </div>
+            <p class="sync-note">This processes message metadata only (subjects, senders, size, labels). Email content is not downloaded, keeping it fast and lightweight.</p>
+          </div>
+        </div>
+
+        <!-- TAB: Dashboard -->
+        <section id="tab-dashboard" class="tab-pane active">
+          <!-- Stats Row -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper primary-tint">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Total Cached</h3>
+                <p class="stat-value" id="stat-total-emails">0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper danger-tint">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--danger)" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Unread</h3>
+                <p class="stat-value" id="stat-unread-emails">0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper secondary-tint">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--secondary)" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Cache Size</h3>
+                <p class="stat-value" id="stat-cache-size">0.0 MB</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insights Grid -->
+          <div class="insights-grid">
+            <!-- Top Senders -->
+            <div class="dashboard-card sender-insights">
+              <div class="card-header">
+                <h2>Top Email Senders</h2>
+                <span class="card-subtitle">Identified by mail volume in cache</span>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Sender</th>
+                        <th class="text-right">Count</th>
+                        <th class="text-center">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="top-senders-list">
+                      <tr>
+                        <td colspan="3" class="text-center text-muted">Sync email data to view top senders</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Categories Breakdown -->
+            <div class="dashboard-card category-insights">
+              <div class="card-header">
+                <h2>Category Distribution</h2>
+                <span class="card-subtitle">Emails categorized by Gmail</span>
+              </div>
+              <div class="card-body">
+                <div id="category-chart-list" class="category-bars">
+                  <div class="text-center text-muted pad-20">Sync email data to view categories</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: Email Explorer -->
+        <section id="tab-explorer" class="tab-pane">
+          <!-- Filter Controls -->
+          <div class="filter-panel">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="explorer-search" placeholder="Search by subject, snippet, or sender...">
+            </div>
+
+            <div class="dropdown-filters">
+              <div class="filter-group">
+                <label for="explorer-category">Category</label>
+                <select id="explorer-category">
+                  <option value="">All Categories</option>
+                  <option value="PRIMARY">Primary</option>
+                  <option value="PROMOTIONS">Promotions</option>
+                  <option value="UPDATES">Updates</option>
+                  <option value="SOCIAL">Social</option>
+                  <option value="FORUMS">Forums</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="explorer-status">Status</label>
+                <select id="explorer-status">
+                  <option value="">All Statuses</option>
+                  <option value="true">Unread Only</option>
+                  <option value="false">Read Only</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="explorer-sort-by">Sort By</label>
+                <select id="explorer-sort-by">
+                  <option value="date">Date</option>
+                  <option value="size">Size</option>
+                  <option value="sender">Sender</option>
+                  <option value="subject">Subject</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="explorer-sort-order">Order</label>
+                <select id="explorer-sort-order">
+                  <option value="DESC">Newest / Largest</option>
+                  <option value="ASC">Oldest / Smallest</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-action bar (Shows when items selected) -->
+          <div id="explorer-action-bar" class="action-bar hide">
+            <div class="action-info">
+              <span id="selected-count">0</span> emails selected
+            </div>
+            <div class="action-buttons">
+              <button id="batch-read-btn" class="btn btn-secondary btn-small">
+                Mark Read
+              </button>
+              <button id="batch-archive-btn" class="btn btn-secondary btn-small">
+                Archive
+              </button>
+              <button id="batch-delete-btn" class="btn btn-danger btn-small">
+                Trash Selected
+              </button>
+            </div>
+          </div>
+
+          <!-- Email List -->
+          <div class="explorer-card">
+            <div class="table-responsive">
+              <table class="data-table email-table">
+                <thead>
+                  <tr>
+                    <th width="40"><input type="checkbox" id="select-all-emails"></th>
+                    <th>Sender</th>
+                    <th>Subject & Snippet</th>
+                    <th width="120" class="text-right">Date</th>
+                    <th width="80" class="text-right">Size</th>
+                    <th width="100">Category</th>
+                  </tr>
+                </thead>
+                <tbody id="email-list-body">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted pad-40">No emails loaded. Sync or apply filters.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-footer">
+              <span id="pagination-info">Showing page 0 of 0</span>
+              <div class="pagination-buttons">
+                <button id="pag-prev" class="btn btn-secondary btn-small" disabled>Prev</button>
+                <button id="pag-next" class="btn btn-secondary btn-small" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: Rules -->
+        <section id="tab-rules" class="tab-pane">
+          <div class="rules-layout">
+            
+            <!-- Rule Creator Form -->
+            <div class="dashboard-card rule-creator">
+              <div class="card-header">
+                <h2>Create Auto-Clean Rule</h2>
+                <span class="card-subtitle">Automate sorting, archiving, and deletion</span>
+              </div>
+              <div class="card-body">
+                <form id="rule-form">
+                  <div class="form-group">
+                    <label for="rule-name">Rule Name</label>
+                    <input type="text" id="rule-name" placeholder="e.g. Delete LinkedIn notifications" required>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="rule-field">If Email Field</label>
+                      <select id="rule-field">
+                        <option value="sender">Sender Email Address</option>
+                        <option value="subject">Subject Line</option>
+                        <option value="category">Gmail Category</option>
+                        <option value="age_days">Age (older than)</option>
+                        <option value="size_kb">Size (larger than)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="rule-operator">Operator</label>
+                      <select id="rule-operator">
+                        <option value="contains">Contains</option>
+                        <option value="equals">Equals</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group" id="rule-value-container">
+                    <label for="rule-value">Pattern / Value</label>
+                    <input type="text" id="rule-value" placeholder="e.g. linkedin.com or newsletter" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="rule-action">Perform Action</label>
+                    <select id="rule-action">
+                      <option value="delete">Move to Trash (Delete)</option>
+                      <option value="archive">Archive (Remove from Inbox)</option>
+                      <option value="mark_read">Mark as Read</option>
+                    </select>
+                  </div>
+
+                  <div class="rule-buttons">
+                    <button type="button" id="rule-dryrun-btn" class="btn btn-secondary">Dry Run Rule</button>
+                    <button type="submit" class="btn btn-primary">Save Rule</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Active Rules List -->
+            <div class="dashboard-card rule-list-card">
+              <div class="card-header">
+                <div class="header-align">
+                  <div>
+                    <h2>Active Auto-Rules</h2>
+                    <span class="card-subtitle">Rules are applied sequentially</span>
+                  </div>
+                  <button id="run-all-rules-btn" class="btn btn-primary btn-small">Run All Rules Now</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="rule-list" id="active-rules-list">
+                  <div class="text-center text-muted pad-20">No auto-rules created yet. Use the form to make one.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- TAB: Settings -->
+        <section id="tab-settings" class="tab-pane">
+          <div class="dashboard-card max-width-600">
+            <div class="card-header">
+              <h2>Gmail Connection Details</h2>
+              <span class="card-subtitle">Connection status and cache configuration</span>
+            </div>
+            <div class="card-body">
+              <div class="settings-status-box">
+                <div class="setting-row">
+                  <span class="setting-label">OAuth Connection:</span>
+                  <span id="settings-auth-status" class="status-badge">Connected</span>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-label">Local File Path:</span>
+                  <code class="settings-code">/run/media/zajferx/Data/dev/The-No-hands-Company/projects/Testing/email-client/inboxclean.db</code>
+                </div>
+              </div>
+
+              <hr class="divider">
+
+              <h3>Local Database Actions</h3>
+              <p class="text-muted text-small mb-15">Clearing the local database does not delete emails on Gmail. It only clears the local database cache, meaning a full sync will be required next time.</p>
+              
+              <button id="clear-db-btn" class="btn btn-danger">Clear Cache Database</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dry Run Result Slideout Modal -->
+  <div id="dryrun-modal" class="modal-overlay hide">
+    <div class="dryrun-modal-card">
+      <div class="card-header">
+        <h2 id="dryrun-modal-title">Dry Run Preview</h2>
+        <button id="close-dryrun-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="card-body">
+        <div class="dryrun-stats-banner">
+          <p>This rule will affect <strong id="dryrun-match-count">0</strong> emails in your local database cache.</p>
+        </div>
+        
+        <h3>Sample Matching Emails (Recent first):</h3>
+        <div class="table-responsive dryrun-sample-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sender</th>
+                <th>Subject</th>
+                <th width="120" class="text-right">Date</th>
+                <th width="90">Category</th>
+              </tr>
+            </thead>
+            <tbody id="dryrun-sample-body">
+              <tr>
+                <td colspan="4" class="text-center text-muted">No samples matched this pattern.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Detail Modal -->
+  <div id="email-detail-modal" class="modal-overlay hide">
+    <div class="email-detail-card">
+      <div class="card-header">
+        <h2 id="detail-subject">(No Subject)</h2>
+        <button id="close-detail-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="card-body">
+        <div class="detail-row">
+          <span class="detail-label">From:</span>
+          <span id="detail-from" class="detail-value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Date:</span>
+          <span id="detail-date" class="detail-value"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Category:</span>
+          <span id="detail-category" class="detail-value text-category"></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Labels:</span>
+          <div id="detail-labels" class="pills-container"></div>
+        </div>
+        
+        <hr class="divider">
+        
+        <h3>Snippet:</h3>
+        <div id="detail-snippet" class="snippet-content"></div>
+        
+        <div class="detail-actions">
+          <button id="detail-delete-btn" class="btn btn-danger">Move to Trash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

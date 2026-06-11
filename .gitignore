@@ -1,0 +1,15 @@
+# Dependency directories
+node_modules/
+
+# Local databases and journals
+*.db
+*.db-journal
+inboxclean.db
+inboxclean.db-journal
+
+# Google OAuth Credentials & Tokens (Sensitive)
+credentials.json
+token.json
+
+# Environment variables
+.env
